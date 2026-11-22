@@ -3,7 +3,7 @@
 //                   (parameters) => some code
 
 /*
-function heello(){         function declaration method
+function hello(){         function declaration method
     console.log("Hello"); 
 }
 
@@ -37,3 +37,47 @@ console.log(cubes);
 console.log(evenNums);
 console.log(oddNums);
 console.log(total);
+
+// Small Task
+/*
+// 1. Two parameters
+function multiply(a, b) {
+  return a * b;
+}
+
+// 2. One parameter
+function square(n) {
+  return n * n;
+}
+
+// 3. No parameters
+function greet() {
+  return "Hello!";
+}
+
+// 4. Returns an object
+function makeStudent(name, marks) {
+  return { name: name, marks: marks };
+}
+
+// 5. Callback: rewrite the function expression inside map
+const numbers = [1, 2, 3, 4];
+const evens = numbers.filter(function (n) {
+  return n % 2 === 0;
+});
+ */
+
+// rewriting the above functions as arrow functions
+
+const multiply = (a, b) => a * b;
+const square = (n) => n*n;
+const greet = () => "Hello!";
+const makeStudent = (name, marks) => ({ name: name, marks: marks });
+const integers = [1, 2, 3, 4];
+const evens = integers.filter((num)=>num%2==0);
+
+console.log(multiply(4, 5));          // 20
+console.log(square(6));               // 36
+console.log(greet());                 // Hello!
+console.log(makeStudent("Ali", 85));  // { name: 'Ali', marks: 85 }
+console.log(evens);                   // [2, 4]
