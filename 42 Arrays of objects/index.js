@@ -1,23 +1,51 @@
-const fruits = [{name: "apple", color: "red", calories: 95},
-                {name: "orange", color: "orange", calories: 45},
-                {name: "banana", color: "yellow", calories: 105},
-                {name: "coconut", color: "white", calories: 159},
-                {name: "pineapple", color: "yellow", calories: 37}]
+/*
+An array of objects in JavaScript is a data structure that stores an ordered list of multiple objects inside a single array variable.
+It combines two fundamental JavaScript structures:
+• Array ([]): An ordered, zero-indexed list used to group multiple items together.
+• Object ({}): A collection of key-value pairs used to describe a single item with multiple properties (like a user profile, a product, or a task).
+This format is the standard way to handle structured data in JavaScript, such as lists of records returned from a database or a JSON API.
+*/ 
 
-fruits[0].name
 
-console.log(fruits[0].name);
-console.log(fruits[3].color);
+// Array containing multiple student objects
+const students = [
+    { name: "Tahsin", age: 22, department: "CSE", cgpa: 3.75 },
+    { name: "Rahim", age: 23, department: "EEE", cgpa: 3.50 },
+    { name: "Karim", age: 21, department: "BBA", cgpa: 3.90 },
+];
 
-fruits.pop(); // removes the last object, pineapple
-fruits.push({name: "grapes", color: "purple", calories: 62}); // adds grapes in the last index
+// Printing the complete array of student objects
+console.log(students);
 
-//fruits.splice(3); // only show 3 elements
+// Accessing specific properties using array indexes
+console.log(students[0].name);
+console.log(students[1].department);
 
-console.log(fruits);
+// Using a for loop to print the names of all students
+// students.length automatically gets the total number of students
+console.log("All Students:");
 
-fruits.forEach(fruit => console.log(fruit.calories));
+for (let i = 0; i < students.length; i++) {
+    console.log(students[i].name);
+}
 
-const fruitNames = fruits.map(fruit => fruit.name);
+// Using for...of to print each student's name and CGPA
+console.log("Student CGPAs:");
 
-console.log(fruitNames);
+for (let student of students) {
+    console.log(`${student.name}: ${student.cgpa}`);
+}
+
+// Updating Tahsin's CGPA using the array index
+students[0].cgpa = 3.95;
+
+// Adding a new student object to the array using push()
+students.push({
+    name: "Sakib",
+    age: 22,
+    department: "CSE",
+    cgpa: 3.60
+});
+
+// Displaying Tahsin's updated CGPA
+console.log(`Updated Tahsin's CGPA: ${students[0].cgpa}`);
