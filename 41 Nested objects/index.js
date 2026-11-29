@@ -58,28 +58,74 @@ console.log(student);
 
 // EXCERCISE - PERSONAL BANK ACCOUNT SYSTEM
 
+
 const bankAccount = {
+    // Basic account information
     owner: "Tahsin",
     accountNumber: "NSU12345",
     balance: 5000,
+
+    // Nested object containing bank details
     bank: {
         name: "Southeast Bank",
         branch: "Banani",
         city: "Dhaka"
     },
-    showBalance(){
+
+    // Method to display account owner's name and current balance
+    showBalance() {
         console.log(`Account Owner: ${this.owner}`);
         console.log(`Current Balance: ${this.balance}`);
     },
-    deposit(amount){
-        if(amount > 0){
+
+    // Method to deposit money into the account
+    // Accepts the deposit amount as a parameter
+    deposit(amount) {
+        if (amount > 0) {
+            // Add the deposit amount to the current balance
             this.balance += amount;
         }
-        else{
-            console.log(`Invalid deposit amount!`);
+        else {
+            console.log("Invalid deposit amount!");
         }
     },
-    withdraw(amount){
-        
+
+    // Method to withdraw money from the account
+    // Checks whether the amount is valid and sufficient balance exists
+    withdraw(amount) {
+        if (amount > 0 && amount <= this.balance) {
+            // Subtract the withdrawal amount from the balance
+            this.balance -= amount;
+        }
+        else {
+            console.log("Insufficient balance or invalid amount!");
+        }
+    },
+
+    // Method to display information from the nested bank object
+    showBankInfo() {
+        console.log("------ Bank Details ------");
+
+        // Accessing nested object properties using this.bank
+        console.log(`Bank Name: ${this.bank.name}`);
+        console.log(`Branch: ${this.bank.branch}`);
+        console.log(`City: ${this.bank.city}`);
     }
-}
+};
+
+// Displaying the initial account information
+bankAccount.showBalance();
+
+// Depositing money and displaying the updated balance
+bankAccount.deposit(2000);
+bankAccount.showBalance();
+
+// Withdrawing money and displaying the updated balance
+bankAccount.withdraw(1500);
+bankAccount.showBalance();
+
+// Displaying bank details
+bankAccount.showBankInfo();
+
+    
+    
