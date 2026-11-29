@@ -3,39 +3,62 @@
 //         this = this object
 //         super = the parent
 
-class Animal{
 
-    constructor(name, age){
-        this.name= name;
+// Parent Class
+class Person {
+    constructor(name, age) {
+        this.name = name;
         this.age = age;
     }
-}
 
-class Rabbit extends Animal{
-
-    constructor(name, age, runSpeed){
-        super(name, age);
-        this.runSpeed = runSpeed;
+    // Parent class method
+    introduce() {
+        console.log(`Hi, I am ${this.name} and I am ${this.age} years old.`);
     }
 }
 
-class Fish extends Animal{
+// Child Class inherits from Person
+class Student extends Person {
+    constructor(name, age, studentID) {
 
-    constructor(name, age, swimSpeed){
+        // Calls the parent constructor to initialize name and age
         super(name, age);
-        this.swimSpeed = swimSpeed;
+
+        // Additional property of the Student class
+        this.studentID = studentID;
+    }
+
+    // Method specific to the Student class
+    study() {
+        console.log(`${this.name} is studying`);
+    }
+
+    // Method Overriding: Redefining the parent's introduce() method
+    introduce() {
+
+        // Calls the introduce() method of the parent class
+        super.introduce();
+
+        // Adds additional information specific to Student
+        console.log(`My student ID is ${this.studentID}`);
     }
 }
 
-class Hawk extends Animal{
+// Creating an object of the Student class
+const student1 = new Student("Tahsin", 22, "NSU123");
 
-    constructor(name, age, flySpeed){
-        super(name, age);
-        this.flySpeed = flySpeed;
-    }
-}
+// Calling methods
+student1.introduce();
+student1.study();
+student1.introduce();
 
-const r1 = new Rabbit("Raby", 2, 25);
-const f1 = new Fish("Rui", 1, 12);
-const h1 = new Hawk("Aurora", 2, 50);
+/* 
+KEY CONCEPTS 
+-------------------------------------------------------------------
+extends              ->   Inherits a parent class
+super()              ->   Calls the parent constructor
+super.method()       ->   Calss a parent class method
+this                 ->   Refers to the current object
+Method overriding    ->   Redefining a parent method in the child class
 
+*/
