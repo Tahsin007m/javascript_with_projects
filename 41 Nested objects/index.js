@@ -5,16 +5,53 @@
 //                   Person{Address{}, ContactInfo{}}
 //                   ShoppingCart{Keyboard{}, Mouse{}, Minotor{}}
 
-const person = {
-    fullname: "Tahsin Reza",
-    age: 24,
-    isStudent: true,
-    hobbies: ["Gaming", "Sports", "Coding"],
-    address: {
-        street: "123 Conct St.",
-        city: "Bikini Bottom",
-        Country: "Int. Water"
-    }
-}
 
-console.log(person.address);
+const student = {
+    // Basic student information
+    name: "Tahsin",
+    age: 22,
+    isEnrolled: true,
+
+    // Nested object containing address information
+    address: {
+        city: "Dhaka",
+        country: "Bangladesh",
+        postcode: 1229
+    },
+
+    // Nested object containing academic information
+    academic: {
+        university: "North South University",
+        department: "CSE",
+        semester: "6th"
+    },
+
+    // Nested object containing subject grades
+    grades: {
+        programming: 85,
+        mathematics: 90,
+        database: 88,
+    }
+};
+
+// Accessing properties of the main object
+console.log(student.name);
+
+// Accessing properties inside nested objects
+console.log(student.address.city);
+console.log(student.academic.university);
+console.log(student.grades.programming);
+
+// Updating properties inside nested objects
+student.academic.semester = 7;
+student.grades.mathematics = 95;
+
+// Adding a new property to the main object
+student.email = "tahsin@example.com";
+
+// Displaying the updated values
+console.log(`Updated Semester: ${student.academic.semester}`);
+console.log(`Updated Mathematics Grade: ${student.grades.mathematics}`);
+
+// Displaying the complete updated student object
+console.log(student);
