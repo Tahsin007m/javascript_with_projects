@@ -55,3 +55,31 @@ console.log(`Updated Mathematics Grade: ${student.grades.mathematics}`);
 
 // Displaying the complete updated student object
 console.log(student);
+
+// EXCERCISE - PERSONAL BANK ACCOUNT SYSTEM
+
+const bankAccount = {
+    owner: "Tahsin",
+    accountNumber: "NSU12345",
+    balance: 5000,
+    bank: {
+        name: "Southeast Bank",
+        branch: "Banani",
+        city: "Dhaka"
+    },
+    showBalance(){
+        console.log(`Account Owner: ${this.owner}`);
+        console.log(`Current Balance: ${this.balance}`);
+    },
+    deposit(amount){
+        if(amount > 0){
+            this.balance += amount;
+        }
+        else{
+            console.log(`Invalid deposit amount!`);
+        }
+    },
+    withdraw(amount){
+        
+    }
+}
