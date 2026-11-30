@@ -1,17 +1,33 @@
+/*
+Shuffling an array means randomly reordering its elements, like shuffling a deck of cards. JavaScript has no built-in shuffle() method, so you write one yourself.
+*/
+
 // FISHER-YATES ALGORITHM
 
-const cards = ['A',2 ,3 ,4 , 5, 6, 7, 8, 9, 10, 'J', 'Q', 'K'];
+const array = [10, 20, 30, 40, 50, 60, 70];
 
-shuffle(cards)
+function shuffle(array) {
+    // Create a copy so the original array remains unchanged
+    const result = [...array];
 
-console.log(cards);
+    // Start from the last index and move towards the beginning
+    for (let i = result.length - 1; i > 0; i--) {
 
-function shuffle(array)
-{
-    for(let i = array.length - 1; i > 0; i--)
-    {
-        const random = Math.floor(Math.random() * (i + 1));
+        // Generate a random index between 0 and i
+        const j = Math.floor(Math.random() * (i + 1));
 
-        [array[i], array[random]] = [array[random], array[i]]; 
+        // Swap the elements at indexes i and j
+        [result[i], result[j]] = [result[j], result[i]];
     }
+
+    // Return the shuffled array
+    return result;
 }
+
+const result = shuffle(array);
+
+console.log(`Original Array: ${array}`);
+console.log(`Shuffled Array: ${result}`);
+
+
+//Fisher-Yates produces an unbiased shuffle, assuming Math.random() provides sufficiently uniform random values.
