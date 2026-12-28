@@ -2,7 +2,6 @@
 //                 events: click, mouseover, mouseout
 //                 .addEventListener(event, callback/ function/ arrow functions)
 
-
 const mybox = document.getElementById("mybox");
 const mybtn = document.getElementById("mybtn");
 
