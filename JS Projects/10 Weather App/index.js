@@ -54,18 +54,44 @@ function displayWeatherInfo(data){
     const weatherdisplay = document.createElement("p");
 
     citydisplay.textContent = city;
-    tempdisplay.textContent = `${temp}°`;
+    tempdisplay.textContent = `${((temp - 273.15)* (9/5) +32).toFixed(1)}°F`;
+    humiditydisplay.textContent = `Humidity: ${humidity}%`;
+    descdisplay.textContent = description;
+    weatherdisplay.textContent = getWeatherEmoji(id);
 
     citydisplay.classList.add("citydisplay");
     tempdisplay.classList.add("tempdisplay");
-
+    humiditydisplay.classList.add("humiditydisplay");
+    descdisplay.classList.add("descdisplay");
+    weatherdisplay.classList.add("weatherdisplay");
 
     card.appendChild(citydisplay);
     card.appendChild(tempdisplay);
+    card.appendChild(humiditydisplay);
+    card.appendChild(descdisplay);
+    card.appendChild(weatherdisplay);
 }
 
 function getWeatherEmoji(weather_id){
 
+    switch(true){
+        case (weather_id >= 200 && weather_id <= 300): 
+            return "⛈️";
+        case (weather_id >= 300 && weather_id <= 400): 
+            return "🌧️";    
+        case (weather_id >= 500 && weather_id <= 600): 
+            return "🌧️";
+        case (weather_id >= 600 && weather_id <= 700): 
+            return "❄️";    
+        case (weather_id >= 700 && weather_id <= 800): 
+            return "😶‍🌫️";   
+        case (weather_id === 800): 
+            return "☀️";  
+        case (weather_id >= 801 && weather_id < 810): 
+            return "🌥️";   
+        default:
+            return "❓";      
+    }
 }
 function display_error(errorMessage){
 
