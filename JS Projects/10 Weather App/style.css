@@ -59,27 +59,27 @@ p{
     margin: 5px 0;
 }
 
-.city_display, .temp_display{
+.citydisplay, .tempdisplay{
     font-size: 3.5rem;
     font-weight: bold;
     color: rgba(0, 0, 0, 0.627);
     margin-bottom: 25px;
 }
 
-.humidity_display{
+.humiditydisplay{
     font-weight: bold;
     margin-bottom: 25px;
 }
 
-.descDisplay{
+.descdisplay{
     font-style: italic;
     font-weight: bold;
     font-size: 2rem;
 }
 
-.emoji{
+.weatherdisplay{
     margin: 0;
-    font-size: 7.5rem;
+    font-size: 17.5rem;
 }
 
 .error{
