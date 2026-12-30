@@ -1,0 +1,15 @@
+[{
+    "names": "Tahsin",
+    "age": 23,
+    "IsEmployed": true
+},
+{
+    "names": "Goku",
+    "age": 43,
+    "IsEmployed": false
+},
+{
+    "names": "Vegeta",
+    "age": 48,
+    "IsEmployed": true
+}]
